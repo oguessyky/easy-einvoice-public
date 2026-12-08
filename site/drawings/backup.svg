@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" role="img" aria-label="The project's storage folder: data holds your details, sealed, and your requests; tailscale-state is the server's place on your tailnet; seed-data is read once, on a first start.">
+  <rect class="d-frame" x="10" y="10" width="700" height="210" rx="12"/>
+  <text class="d-ink mono" x="34" y="48" font-size="15" font-weight="700">easy-einvoice/  (the storage path)</text>
+  <rect class="d-mark" x="50" y="66" width="640" height="40" rx="8"/>
+  <text class="d-mark-ink mono" x="66" y="92" font-size="15" font-weight="700">data/</text>
+  <text class="d-mark-ink" x="250" y="92" font-size="14">your details (sealed), requests, devices: back this up</text>
+  <rect class="d-soft" x="50" y="116" width="640" height="40" rx="8"/>
+  <text class="d-ink mono" x="66" y="142" font-size="15">tailscale-state/</text>
+  <text class="d-muted" x="250" y="142" font-size="14">this server's place on your tailnet</text>
+  <rect class="d-code" x="50" y="166" width="640" height="40" rx="8"/>
+  <text class="d-ink mono" x="66" y="192" font-size="15">seed-data/</text>
+  <text class="d-muted" x="250" y="192" font-size="14">optional: a copy of data/ to start a new server from</text>
+</svg>

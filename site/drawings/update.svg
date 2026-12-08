@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" role="img" aria-label="The NAS's Docker app, Project: the easy-einvoice project, running, with its Update button.">
+  <rect class="d-frame" x="10" y="10" width="700" height="180" rx="12"/>
+  <text class="d-ink" x="34" y="46" font-size="18" font-weight="700">Project</text>
+  <rect class="d-soft" x="30" y="66" width="660" height="56" rx="10"/>
+  <text class="d-ink" x="50" y="92" font-size="16" font-weight="700">easy-einvoice</text>
+  <text class="d-muted" x="50" y="112" font-size="13">1 container</text>
+  <circle class="d-accent" cx="300" cy="94" r="5"/><text class="d-ink" x="312" y="99" font-size="14">Running</text>
+  <rect class="d-accent" x="560" y="76" width="110" height="36" rx="8"/>
+  <text class="d-on-accent" x="615" y="99" text-anchor="middle" font-size="15" font-weight="700">Update</text>
+  <rect class="d-ring" x="552" y="68" width="126" height="52" rx="12"/>
+  <text class="d-muted" x="30" y="160" font-size="14">Some Docker apps say "Pull" or "Rebuild" for the same: they fetch the newest image and start it again.</text>
+</svg>

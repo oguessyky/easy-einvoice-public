@@ -1,0 +1,158 @@
+/* Easy E-Invoice's landing page (D45): the app's own green and paper, light and dark. */
+:root {
+  --paper: #f6f4ef;
+  --surface: #fffdf9;
+  --ink: #1d2420;
+  --muted: #5b6660;
+  --line: #ddd8ce;
+  --accent: #0f6e56;
+  --accent-ink: #ffffff;
+  --accent-soft: #d6efe5;
+  --mark: #fbefc0;
+  --mark-ink: #6b5200;
+  --code: #efebe2;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141816;
+    --surface: #1c211f;
+    --ink: #e9ece9;
+    --muted: #a3aea8;
+    --line: #333b37;
+    --accent: #3fb48f;
+    --accent-ink: #0b1d17;
+    --accent-soft: #1f3b31;
+    --mark: #4a3f17;
+    --mark-ink: #f5dd8a;
+    --code: #262c29;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+img { max-width: 100%; height: auto; }
+code, pre { font: 0.88em/1.5 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+code { background: var(--code); padding: 0.1em 0.35em; border-radius: 6px; overflow-wrap: anywhere; }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow-x: auto; margin: 0; }
+pre code { background: none; padding: 0; overflow-wrap: normal; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 16px; }
+h2 { font-size: 1.6rem; margin: 48px 0 12px; }
+h3 { font-size: 1.15rem; margin: 24px 0 8px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 8px; background: var(--surface); padding: 8px 12px; border-radius: 8px; z-index: 2; }
+
+.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.95rem; }
+.top nav a { color: var(--muted); text-decoration: none; padding: 4px 0; }
+.top nav a:hover, .top nav a[aria-current="page"] { color: var(--accent); }
+.top nav a[aria-current="page"] { font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+
+main { padding-top: 40px; padding-bottom: 64px; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 40em; margin: 0 0 24px; }
+.page-head { max-width: 46em; }
+.prose { max-width: 46em; }
+
+.hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+.hero .shots { position: relative; min-height: 500px; }
+.hero .shots .phone { width: 200px; }
+.nowrap { white-space: nowrap; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 8px; }
+.button { display: inline-block; padding: 12px 20px; border-radius: 12px; font-weight: 600; text-decoration: none; border: 1px solid var(--accent); }
+.button.primary { background: var(--accent); color: var(--accent-ink); }
+.button.quiet { background: var(--surface); color: var(--accent); }
+.note { color: var(--muted); font-size: 0.95rem; }
+
+.phone { width: 240px; aspect-ratio: 9 / 18; overflow: hidden; border-radius: 28px; border: 6px solid var(--ink); background: var(--surface); box-shadow: 0 20px 40px rgb(0 0 0 / 0.16); }
+.phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.pc { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 16px 36px rgb(0 0 0 / 0.12); background: var(--surface); }
+.pc img { display: block; width: 100%; }
+.hero .pc { position: absolute; right: 0; top: 24px; width: 92%; }
+.hero .phone { position: absolute; left: 0; bottom: 0; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0; padding: 0; list-style: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.card h3 { margin-top: 0; }
+.card p { margin: 0; color: var(--muted); }
+
+.drawing { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin: 16px 0; max-width: 760px; }
+.drawing.wide { max-width: none; }
+.drawing svg { display: block; width: 100%; height: auto; }
+figure { margin: 24px 0; }
+figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
+.split { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; margin: 32px 0; }
+
+.steps { list-style: none; padding: 0; margin: 24px 0; counter-reset: step; }
+.step { counter-increment: step; position: relative; padding: 24px 0 8px 56px; border-top: 1px solid var(--line); }
+.step::before { content: counter(step); position: absolute; left: 0; top: 24px; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; display: grid; place-items: center; }
+.step h2 { margin: 4px 0 8px; font-size: 1.35rem; }
+.step .drawing { max-width: 720px; }
+
+.compose { margin: 16px 0; }
+.compose .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.compose button { font: inherit; font-weight: 600; cursor: pointer; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
+.compose pre { max-height: 420px; }
+
+.callout { background: var(--accent-soft); border-radius: 14px; padding: 16px 20px; margin: 20px 0; }
+.callout.warn { background: var(--mark); color: var(--mark-ink); }
+.callout p { margin: 0; }
+.callout p + p { margin-top: 8px; }
+
+.problems { display: grid; gap: 12px; margin: 16px 0; }
+.problem { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+.problem h2 { font-size: 1.15rem; margin: 0 0 6px; }
+.problem p, .problem ul { margin: 6px 0 0; }
+
+.version { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 16px 0; }
+.version h2 { margin: 0 0 8px; font-size: 1.4rem; }
+.version .date { color: var(--muted); font-size: 0.95rem; font-weight: 400; margin-left: 8px; }
+.version .pin { color: var(--muted); font-size: 0.95rem; margin: 8px 0 0; }
+
+.foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; padding: 24px 0 40px; }
+.foot p { margin: 4px 0; }
+
+/* the drawings: their colours follow the page's */
+.d-paper { fill: var(--paper); }
+.d-surface { fill: var(--surface); }
+.d-line { fill: none; stroke: var(--line); stroke-width: 2; }
+.d-frame { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.d-ink { fill: var(--ink); }
+.d-muted { fill: var(--muted); }
+.d-accent { fill: var(--accent); }
+.d-accent-line { fill: none; stroke: var(--accent); stroke-width: 3; }
+.d-on-accent { fill: var(--accent-ink); }
+.d-soft { fill: var(--accent-soft); }
+.d-mark { fill: var(--mark); }
+.d-mark-ink { fill: var(--mark-ink); }
+.d-code { fill: var(--code); }
+.d-ring { fill: none; stroke: #e0a100; stroke-width: 4; }
+.drawing text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.drawing .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero .shots { min-height: 0; display: grid; gap: 16px; justify-items: center; }
+  .hero .pc, .hero .phone { position: static; }
+  .hero .pc { width: 100%; }
+  .cards { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; justify-items: center; }
+  .step { padding-left: 0; padding-top: 72px; }
+  /* a drawing keeps its words readable: it scrolls sideways inside its frame, the page does not */
+  .drawing { overflow-x: auto; }
+  .drawing svg { min-width: 560px; }
+}
+figure.pc { max-width: 900px; margin-left: auto; margin-right: auto; }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-label="Tailscale's admin console, Machines: open the menu of einvoice-server and choose Disable key expiry.">
+  <rect class="d-frame" x="10" y="10" width="700" height="240" rx="12"/>
+  <text class="d-ink" x="34" y="46" font-size="18" font-weight="700">Machines</text>
+  <rect class="d-line" x="30" y="62" width="660" height="1"/>
+  <text class="d-muted" x="40" y="88" font-size="13">MACHINE</text><text class="d-muted" x="300" y="88" font-size="13">ADDRESS</text><text class="d-muted" x="480" y="88" font-size="13">LAST SEEN</text>
+  <rect class="d-soft" x="30" y="100" width="660" height="44" rx="8"/>
+  <text class="d-ink" x="40" y="128" font-size="15" font-weight="700">einvoice-server</text>
+  <text class="d-muted mono" x="300" y="128" font-size="13">100.x.y.z</text>
+  <circle class="d-accent" cx="486" cy="123" r="5"/><text class="d-ink" x="498" y="128" font-size="14">Connected</text>
+  <text class="d-ink" x="652" y="128" font-size="20" font-weight="700">⋯</text>
+  <rect class="d-frame" x="440" y="150" width="240" height="92" rx="10"/>
+  <text class="d-ink" x="458" y="176" font-size="14">Edit machine name…</text>
+  <rect class="d-mark" x="448" y="186" width="224" height="28" rx="6"/>
+  <text class="d-mark-ink" x="458" y="205" font-size="14" font-weight="700">Disable key expiry</text>
+  <rect class="d-ring" x="442" y="182" width="236" height="36" rx="8"/>
+  <text class="d-muted" x="458" y="234" font-size="14">Remove…</text>
+</svg>

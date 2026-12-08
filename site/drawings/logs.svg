@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-label="The container's Logs in the Docker app: the server writes a line that starts with /pair?code= when no device is paired yet. That is your pairing link.">
+  <rect class="d-frame" x="10" y="10" width="700" height="260" rx="12"/>
+  <text class="d-ink" x="34" y="46" font-size="17" font-weight="700">easy-einvoice-app-1</text>
+  <text class="d-muted" x="250" y="46" font-size="14">Details</text>
+  <text class="d-accent" x="320" y="46" font-size="14" font-weight="700">Logs</text>
+  <rect class="d-accent" x="318" y="54" width="36" height="3"/>
+  <text class="d-muted" x="374" y="46" font-size="14">Settings</text>
+  <rect class="d-code" x="30" y="70" width="660" height="184" rx="8"/>
+  <text class="d-muted mono" x="46" y="98" font-size="13">Easy E-Invoice is running on port 4001.</text>
+  <text class="d-muted mono" x="46" y="122" font-size="13">No device is paired yet. On your first device, open this</text>
+  <text class="d-muted mono" x="46" y="142" font-size="13">server's address and add:</text>
+  <rect class="d-mark" x="40" y="156" width="360" height="26" rx="5"/>
+  <text class="d-mark-ink mono" x="46" y="174" font-size="14" font-weight="700">  /pair?code=Ab12Cd34…</text>
+  <rect class="d-ring" x="34" y="150" width="372" height="38" rx="8"/>
+  <text class="d-muted mono" x="46" y="212" font-size="13">That link works once, for a day. Then pair your other</text>
+  <text class="d-muted mono" x="46" y="232" font-size="13">devices from that one (Settings, Devices).</text>
+</svg>

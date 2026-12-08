@@ -1,0 +1,44 @@
+<!-- {"title": "Troubleshooting · Easy E-Invoice", "description": "When the Easy E-Invoice server does not open, asks to log in again, loses its pairing link or will not start after an update: what it means and what to do.", "keywords": ["troubleshooting", "help", "tailscale not connecting", "docker logs"]} -->
+<div class="page-head">
+  <h1>Troubleshooting</h1>
+  <p class="lead">Most answers are in the container's <strong>Logs</strong>, in your NAS's Docker app, and in Tailscale's admin console, under <strong>Machines</strong>.</p>
+</div>
+<div class="problems">
+  <section class="problem">
+    <h2>The address does not open</h2>
+    <ul>
+      <li>The device you open it from must have Tailscale on, and be on the same tailnet as the server.</li>
+      <li>In Tailscale's admin console, <code>einvoice-server</code> must show as connected. If it is not there, the Logs say why: a key left as <code>tskey-auth-PUT-YOURS-HERE</code>, or one already used, will not do. Generate a new key, put it in the compose file, and deploy again.</li>
+      <li>The address ends with <code>:4001</code>, and starts with <code>http://</code>.</li>
+    </ul>
+  </section>
+  <section class="problem">
+    <h2>The pairing link is gone, or used</h2>
+    <p>The link in the Logs works once, for a day. With no device paired yet, restart the project: the server writes a new one. With a device already paired, pair the others from it: Settings, Devices.</p>
+  </section>
+  <section class="problem">
+    <h2>It asks to log in to Tailscale again after months</h2>
+    <p>Key expiry is still on for the server. Turn it off in the admin console (Machines, the menu of <code>einvoice-server</code>, Disable key expiry), then deploy the project again.</p>
+  </section>
+  <section class="problem">
+    <h2>Two servers fight over one name</h2>
+    <p>An old project still runs beside a new one with the same <code>einvoice-server</code> name. Stop the old project before you deploy a new compose file, or give the new one its own name.</p>
+  </section>
+  <section class="problem">
+    <h2>It will not start after an update</h2>
+    <p>Open the Logs: the last lines say why. An update never touches the <code>data</code> folder. To go back while it is looked into, write the version you had on the image line (see <a href="{{base}}update/">Staying on one version</a>) and deploy.</p>
+  </section>
+  <section class="problem">
+    <h2>The phone does not read the receipt's QR</h2>
+    <p>Take the photo again, closer and in good light, or choose a photo you already took. A QR picture copied in another app can be pasted straight in, on the phone and on the PC. A receipt's link can be pasted too.</p>
+  </section>
+  <section class="problem">
+    <h2>The merchant's page has a human check</h2>
+    <p>A page with a "I am not a robot" check is filled in your own browser instead, with the Fill bookmark: Settings, Fill bookmark, in the PC app.</p>
+  </section>
+  <section class="problem">
+    <h2>The app does not know a merchant</h2>
+    <p>Teach it once: on their page, tap a field, then the detail that goes there, or copy and paste from the panel beside it. Save it, and the next receipt from that merchant fills itself.</p>
+  </section>
+</div>
+<p class="prose">Still stuck? Ask through the <a href="https://github.com/oguessyky/easy-einvoice-public/issues">project's issues</a>. Never post your details, a receipt, or a line of the Logs with a pairing link in it.</p>

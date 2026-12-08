@@ -1,0 +1,22 @@
+Easy E-Invoice
+Copyright 2026 oguessyky
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes Easy E-Invoice -- the server that fills a merchant's
+e-invoice request form from the buyer's own details, the phone and PC apps,
+and the merchant files -- created by oguessyky (https://github.com/oguessyky).
+If you reuse, redistribute or build on any part of this project, keep this
+notice and credit:
+
+    Easy E-Invoice by oguessyky -- https://github.com/oguessyky
+
+This is an independent tool. It is not affiliated with, endorsed by, sponsored
+by, or approved by any merchant whose page it fills, or by any tax authority.
+Merchants' names and pages belong to their owners and are not covered by the
+licence above.
+
+The image this software is published in also holds other people's work under
+their own licences: the open-source packages in node_modules (each with its
+licence beside it), Microsoft's Playwright image and the Chromium it holds,
+and Tailscale (BSD-3-Clause, /usr/share/licenses/tailscale/LICENSE).

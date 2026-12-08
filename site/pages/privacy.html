@@ -1,0 +1,36 @@
+<!-- {"title": "Privacy and safety · Easy E-Invoice", "description": "Easy E-Invoice keeps your details and requests on your own server, sealed with your passphrase. Nothing is sent to a merchant without your word, nothing to the author.", "keywords": ["privacy", "security", "self-hosted", "tax number"]} -->
+<div class="page-head">
+  <h1>Privacy and safety</h1>
+  <p class="lead">Easy E-Invoice runs on your own server and nowhere else. There is no account with the author and no cloud service of the project's.</p>
+</div>
+
+<h2>What stays on your own server</h2>
+<ul class="prose">
+  <li><strong>Your details</strong> (name or company name, tax number, ID, address, email, phone): kept once, in the data folder, sealed with your passphrase. The server cannot read them until you unlock it, and <strong>Lock</strong> seals them again.</li>
+  <li><strong>Your requests</strong>: the merchant, the receipt's link, its amount and date, its photo if you took one, and what went in. Each request is deleted 30 days after it was made.</li>
+  <li><strong>Your devices</strong>, by the names you gave them, and <strong>what you taught it</strong> about merchants it did not know.</li>
+</ul>
+
+<h2>What leaves it</h2>
+<ul class="prose">
+  <li><strong>The merchant's page</strong>, when you open a request: your server opens that merchant's own e-invoice page and fills it. Nothing is sent to the merchant without your word: you press their Submit, and the app never does.</li>
+  <li><strong>Tailscale</strong>, which connects your devices to the server. Its coordination service knows your devices and their names; what passes between them is encrypted end to end.</li>
+  <li><strong>Nothing else.</strong> The app has no analytics, no telemetry and no update check, and never sends anything to the author.</li>
+</ul>
+
+<h2>Who can open it</h2>
+<ul class="prose">
+  <li><strong>Only your tailnet.</strong> The app listens inside its container only and no port is published; Tailscale's Serve is the only way in, from your own tailnet, never the internet.</li>
+  <li><strong>Only paired devices.</strong> Every phone and PC pairs, the first one with a link that works once, for a day. You remove a device in Settings, Devices.</li>
+  <li><strong>Your Tailscale key</strong> is used once and never given to the app. After the first start you may remove it from the compose file.</li>
+</ul>
+
+<h2>Keeping it safe</h2>
+<ul class="prose">
+  <li>Back up the <code>data</code> folder, and keep it out of any folder that syncs to a cloud you did not choose: it holds tax numbers.</li>
+  <li>Choose a passphrase only you know. Nobody can recover it for you: with it forgotten, what was sealed is deleted and you enter your details again.</li>
+  <li>Check what went in before you press a merchant's Submit: what you send is yours.</li>
+</ul>
+
+<h2>This page</h2>
+<p class="prose">These pages are served by GitHub Pages and the image by GitHub's container registry, under GitHub's privacy statement. The pages set no cookies and have no analytics of their own. The full note is <a href="https://github.com/oguessyky/easy-einvoice-public/blob/main/PRIVACY.md">PRIVACY.md</a>; how the project asks to be used is <a href="https://github.com/oguessyky/easy-einvoice-public/blob/main/TERMS.md">TERMS.md</a>.</p>

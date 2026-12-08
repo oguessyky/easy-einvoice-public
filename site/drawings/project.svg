@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-label="The NAS's Docker app: Project, Create project. Name easy-einvoice, an empty folder as the storage path, the compose file pasted in with your key over tskey-auth-PUT-YOURS-HERE, then Deploy.">
+  <rect class="d-frame" x="10" y="10" width="700" height="360" rx="12"/>
+  <rect class="d-code" x="10" y="10" width="150" height="360" rx="12"/>
+  <text class="d-ink" x="30" y="46" font-size="16" font-weight="700">Docker</text>
+  <text class="d-muted" x="30" y="84" font-size="14">Overview</text>
+  <rect class="d-soft" x="20" y="96" width="130" height="30" rx="6"/>
+  <text class="d-accent" x="30" y="116" font-size="14" font-weight="700">Project</text>
+  <text class="d-muted" x="30" y="150" font-size="14">Container</text>
+  <text class="d-muted" x="30" y="180" font-size="14">Image</text>
+  <text class="d-ink" x="186" y="46" font-size="18" font-weight="700">Create project</text>
+  <text class="d-muted" x="186" y="80" font-size="13">Name</text>
+  <rect class="d-frame" x="300" y="64" width="380" height="26" rx="6"/>
+  <text class="d-ink mono" x="312" y="82" font-size="13">easy-einvoice</text>
+  <text class="d-muted" x="186" y="116" font-size="13">Storage path</text>
+  <rect class="d-frame" x="300" y="100" width="380" height="26" rx="6"/>
+  <text class="d-ink mono" x="312" y="118" font-size="13">/docker/easy-einvoice   (an empty folder)</text>
+  <text class="d-muted" x="186" y="152" font-size="13">Compose</text>
+  <text class="d-muted" x="186" y="168" font-size="13">configuration</text>
+  <rect class="d-code" x="300" y="138" width="380" height="164" rx="6"/>
+  <text class="d-muted mono" x="312" y="160" font-size="12">services:</text>
+  <text class="d-muted mono" x="312" y="178" font-size="12">  app:</text>
+  <text class="d-muted mono" x="312" y="196" font-size="12">    image: ghcr.io/oguessyky/easy-einvoice-server…</text>
+  <text class="d-muted mono" x="312" y="214" font-size="12">    environment:</text>
+  <rect class="d-mark" x="306" y="220" width="368" height="22" rx="4"/>
+  <text class="d-mark-ink mono" x="312" y="236" font-size="12">      TS_AUTHKEY: ${TS_AUTHKEY:-tskey-auth-k123…}</text>
+  <text class="d-muted mono" x="312" y="260" font-size="12">      TS_HOSTNAME: ${TS_HOSTNAME:-einvoice-server}</text>
+  <text class="d-muted mono" x="312" y="278" font-size="12">    volumes: …</text>
+  <text class="d-mark-ink" x="300" y="341" font-size="13" font-weight="600">Your key, over the placeholder</text>
+  <rect class="d-accent" x="590" y="318" width="90" height="36" rx="8"/>
+  <text class="d-on-accent" x="635" y="341" text-anchor="middle" font-size="15" font-weight="700">Deploy</text>
+  <rect class="d-ring" x="582" y="310" width="106" height="52" rx="12"/>
+</svg>

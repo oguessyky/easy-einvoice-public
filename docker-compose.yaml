@@ -1,0 +1,31 @@
+# easy-einvoice -- the server. Paste this whole file into your NAS's Docker app as it is:
+# Project -> Create project ->
+#   Name:                  easy-einvoice
+#   Storage path:          an empty folder (the data is kept there)
+#   Compose configuration: this file, with your Tailscale auth key over tskey-auth-PUT-YOURS-HERE
+# -> Deploy. Then open http://einvoice-server.<your tailnet>.ts.net:4001 from a device on your tailnet.
+# (Anywhere else with Docker: save it as docker-compose.yaml in a folder and `docker compose up -d`
+# there. The key may then go in a .env beside it instead.)
+#
+# One container: the app, and Tailscale beside it in the same image. The app listens on 127.0.0.1
+# and nothing else, and no port is published: Tailscale's Serve is the only way in -- from your
+# own tailnet, never funnel. That Tailscale is a device of its own on your tailnet (TS_HOSTNAME);
+# a Tailscale already on this machine is not touched.
+#
+# Updating: the Docker app's Update. Pin a version with APP_VERSION.
+services:
+  app:
+    image: ${APP_IMAGE:-ghcr.io/oguessyky/easy-einvoice-server}:${APP_VERSION:-latest}
+    restart: unless-stopped
+    environment:
+      # your key, from https://login.tailscale.com/admin/settings/keys -- used once, on the first start
+      TS_AUTHKEY: ${TS_AUTHKEY:-tskey-auth-PUT-YOURS-HERE}
+      # this server's name on your tailnet; a second server beside it takes another (einvoice-server-test)
+      TS_HOSTNAME: ${TS_HOSTNAME:-einvoice-server}
+    volumes:
+      # the data: keep it out of any folder that syncs from a PC
+      - ${APP_DATA:-./data}:/app/data
+      # who this device is on your tailnet
+      - ./tailscale-state:/var/lib/tailscale
+      # read once, on the very first start, if it is there (a copy of a server moved here)
+      - ./seed-data:/seed:ro

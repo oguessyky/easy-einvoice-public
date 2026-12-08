@@ -1,0 +1,29 @@
+<!-- {"title": "Update and back up · Easy E-Invoice", "description": "Update Easy E-Invoice with your Docker app's Update button, pin a version, try a new one beside the old, and back up the one folder that holds your data.", "keywords": ["update", "backup", "docker image", "NAS backup"]} -->
+<div class="page-head">
+  <h1>Update and back up</h1>
+  <p class="lead">An update is one button in your NAS's Docker app. Your data is one folder: back it up, and the server can always be set up again from it.</p>
+</div>
+
+<h2>Updating</h2>
+<p class="prose">In the Docker app, open the project and press <strong>Update</strong>. It fetches the newest image and starts the server again. Your data stays where it is, and your devices stay paired.</p>
+<div class="drawing">{{drawing:update}}</div>
+<p class="prose">See <a href="{{base}}versions/">what changed in each version</a>.</p>
+
+<h3>Staying on one version</h3>
+<p class="prose">The compose file takes the newest version. To update only when you choose, edit the project's compose configuration and write the version in place of <code>latest</code> on the image line, for example <code>${APP_VERSION:-{{version}}}</code>, then deploy. Write a newer number there to move on.</p>
+
+<h3>Trying a new version beside the old</h3>
+<p class="prose">Create a second project, in a folder of its own, with the same compose file and one word changed: <code>einvoice-server</code> to <code>einvoice-server-test</code>. It is a second server on your tailnet, with its own data. To start it with everything the first one has, put a copy of the first one's <code>data</code> folder in its <code>seed-data</code> folder before you deploy it.</p>
+
+<h2>Backing up</h2>
+<p class="prose">Everything the server keeps is in the project's storage path.</p>
+<div class="drawing">{{drawing:backup}}</div>
+<ol class="prose">
+  <li>In the Docker app, <strong>stop</strong> the project, so nothing is written while you copy.</li>
+  <li>Copy the <code>data</code> folder somewhere safe, such as another disk or your NAS's own backup.</li>
+  <li><strong>Start</strong> the project again.</li>
+</ol>
+<div class="callout warn"><p>The <code>data</code> folder holds tax numbers and addresses, sealed with your passphrase. Keep it, and its copies, out of any folder that syncs to a cloud you did not choose.</p></div>
+
+<h3>Moving to a new server</h3>
+<p class="prose">Set the new one up as in <a href="{{base}}install/">Install</a>, but put a copy of the old <code>data</code> folder in a <code>seed-data</code> folder in the new storage path first. On its very first start the server takes that in, once. Stop the old project before the new one starts, if they share the name <code>einvoice-server</code>.</p>

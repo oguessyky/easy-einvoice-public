@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" role="img" aria-label="On the device you paired first: Settings, Devices shows a code. Point the next phone's camera at it and tap the link it shows.">
+  <rect class="d-frame" x="10" y="10" width="420" height="220" rx="12"/>
+  <text class="d-muted" x="30" y="42" font-size="12" font-weight="700">SETTINGS</text>
+  <text class="d-muted" x="30" y="70" font-size="14">My details</text>
+  <rect class="d-soft" x="22" y="80" width="120" height="28" rx="6"/>
+  <text class="d-accent" x="30" y="99" font-size="14" font-weight="700">Devices</text>
+  <text class="d-ink" x="170" y="46" font-size="18" font-weight="700">Devices</text>
+  <rect class="d-ink" x="170" y="64" width="110" height="110" rx="4"/>
+  <rect class="d-surface" x="180" y="74" width="28" height="28"/><rect class="d-surface" x="242" y="74" width="28" height="28"/><rect class="d-surface" x="180" y="136" width="28" height="28"/>
+  <rect class="d-surface" x="222" y="118" width="12" height="12"/><rect class="d-surface" x="246" y="140" width="18" height="12"/>
+  <text class="d-muted" x="294" y="86" font-size="12">1. Open the camera</text>
+  <text class="d-muted" x="294" y="106" font-size="12">2. Point it at</text>
+  <text class="d-muted" x="294" y="122" font-size="12">   this code</text>
+  <text class="d-muted" x="294" y="142" font-size="12">3. Name the phone</text>
+  <text class="d-muted" x="170" y="200" font-size="12">The code works once, for a few minutes.</text>
+  <path class="d-accent-line" d="M450 120h60m-12-10 12 10-12 10"/>
+  <rect class="d-frame" x="540" y="20" width="130" height="210" rx="20"/>
+  <rect class="d-soft" x="554" y="44" width="102" height="120" rx="8"/>
+  <path class="d-accent-line" d="M574 70v-12h12M624 58h12v12M636 140v12h-12M586 152h-12v-12"/>
+  <rect class="d-accent" x="562" y="176" width="86" height="30" rx="15"/>
+  <text class="d-on-accent" x="605" y="196" text-anchor="middle" font-size="12" font-weight="700">Open link</text>
+</svg>

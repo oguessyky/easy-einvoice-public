@@ -1,0 +1,12 @@
+{
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-03",
+      "server": [
+        "The first server image, for a NAS reached over Tailscale only (never the internet): the app and Tailscale in one container, for amd64 and arm64.",
+        "Nobody is \"this PC\" on the server: every device pairs, the first one with a link the server writes in its log."
+      ]
+    }
+  ]
+}
