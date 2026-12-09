@@ -10,7 +10,7 @@
     <ul>
       <li>The device you open it from must have Tailscale on, and be on the same tailnet as the server.</li>
       <li>In Tailscale's admin console, <code>einvoice-server</code> must show as connected. If it is not there, the Logs say why: a key left as <code>tskey-auth-PUT-YOURS-HERE</code>, or one already used, will not do. Generate a new key, put it in the compose file, and deploy again.</li>
-      <li>The address ends with <code>:4001</code>, and starts with <code>http://</code>.</li>
+      <li>The address is <code>http://einvoice-server:4001</code>: <code>http://</code>, not https, and <code>:4001</code> at the end. If the short name does not open, MagicDNS is off in your tailnet: use <code>http://einvoice-server.&lt;your tailnet&gt;.ts.net:4001</code>.</li>
     </ul>
   </section>
   <section class="problem">

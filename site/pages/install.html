@@ -36,12 +36,13 @@
   </li>
   <li class="step" id="step-3">
     <h2>Find the pairing link in the server's log</h2>
-    <p>Open the project's container and its <strong>Logs</strong>. On its first start, with no device paired yet, the server writes a line that starts with <code>/pair?code=</code>. That link works once, for a day.</p>
+    <p>Open the project's container and its <strong>Logs</strong>. On its first start, with no device paired yet, the server writes a block headed <strong>PAIR YOUR FIRST DEVICE</strong>, with a whole link: <code>http://einvoice-server:4001/pair?code=</code> and the code. It says it again a little later, after Tailscale's first lines, and every ten minutes until a device is paired. That link works once, for a day.</p>
     <div class="drawing">{{drawing:logs}}</div>
   </li>
   <li class="step" id="step-4">
     <h2>Open it on your first device</h2>
-    <p>On your phone or PC, with Tailscale on, open <code>http://einvoice-server.&lt;your tailnet&gt;.ts.net:4001</code> with the pairing link added at the end. Your tailnet's name is in Tailscale's admin console, under DNS. Give the device a name you will recognise, and pair it.</p>
+    <p>On your phone or PC, with Tailscale on, open that link. Give the device a name you will recognise, and pair it.</p>
+    <p class="note">If <code>einvoice-server</code> alone does not open, MagicDNS is off in your tailnet: use the whole name, <code>http://einvoice-server.&lt;your tailnet&gt;.ts.net:4001</code>, with the <code>/pair?code=</code> part added at the end. Your tailnet's name is in Tailscale's admin console, under DNS.</p>
     <div class="drawing">{{drawing:pair}}</div>
     <div class="split">
       <div class="phone"><img src="{{base}}pictures/pair-with-code.png" alt="The pairing page on a phone: Pair this device, with a name for it" width="1082" height="2202"></div>

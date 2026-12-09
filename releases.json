@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.1.1",
+      "date": "2026-12-09",
+      "server": [
+        "Opens at http://einvoice-server:4001, the server's short Tailscale name, as well as at the whole ….ts.net name.",
+        "The first pairing link is written as a whole address, in a block of its own, and said again after Tailscale's first lines and every ten minutes until a device is paired.",
+        "Tailscale's routine lines are left out of the server's log; its errors stay."
+      ]
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-03",
       "server": [

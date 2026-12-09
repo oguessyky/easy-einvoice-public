@@ -3,7 +3,8 @@
 #   Name:                  easy-einvoice
 #   Storage path:          an empty folder (the data is kept there)
 #   Compose configuration: this file, with your Tailscale auth key over tskey-auth-PUT-YOURS-HERE
-# -> Deploy. Then open http://einvoice-server.<your tailnet>.ts.net:4001 from a device on your tailnet.
+# -> Deploy. Then open the link the Logs give (http://einvoice-server:4001/pair?code=...) from a
+# device on your tailnet. Without MagicDNS: http://einvoice-server.<your tailnet>.ts.net:4001.
 # (Anywhere else with Docker: save it as docker-compose.yaml in a folder and `docker compose up -d`
 # there. The key may then go in a .env beside it instead.)
 #
