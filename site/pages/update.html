@@ -1,8 +1,9 @@
 <!-- {"title": "Update and back up · Easy E-Invoice", "description": "Update Easy E-Invoice with your Docker app's Update button, pin a version, try a new one beside the old, and back up the one folder that holds your data.", "keywords": ["update", "backup", "docker image", "NAS backup"]} -->
-<div class="page-head">
+<header class="page-head"><div class="wrap">
   <h1>Update and back up</h1>
   <p class="lead">An update is one button in your NAS's Docker app. Your data is one folder: back it up, and the server can always be set up again from it.</p>
-</div>
+</div></header>
+<div class="wrap">
 
 <h2>Updating</h2>
 <p class="prose">In the Docker app, open the project and press <strong>Update</strong>. It fetches the newest image and starts the server again. Your data stays where it is, and your devices stay paired.</p>
@@ -27,3 +28,4 @@
 
 <h3>Moving to a new server</h3>
 <p class="prose">Set the new one up as in <a href="{{base}}install/">Install</a>, but put a copy of the old <code>data</code> folder in a <code>seed-data</code> folder in the new storage path first. On its very first start the server takes that in, once. Stop the old project before the new one starts, if they share the name <code>einvoice-server</code>.</p>
+</div>

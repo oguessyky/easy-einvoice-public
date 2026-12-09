@@ -1,17 +1,30 @@
 <!-- {"title": "Install Easy E-Invoice on a NAS · Easy E-Invoice", "description": "Install Easy E-Invoice on your NAS with Docker: a Tailscale auth key, one compose file pasted into the Docker app, then pair your phone and PC. Drawn step by step.", "keywords": ["install", "docker compose", "UGREEN NAS", "Synology", "QNAP", "Unraid"]} -->
-<div class="page-head">
+<header class="page-head"><div class="wrap">
   <h1>Install on a NAS</h1>
   <p class="lead">Easy E-Invoice runs on a machine that is always on, and your phone and PC open it over your own Tailscale network. Nothing to build and nothing to type on the NAS: you paste one file into its Docker app.</p>
-</div>
+</div></header>
+<div class="wrap with-toc">
+<nav class="toc" aria-label="The steps">
+  <h2>The steps</h2>
+  <ol>
+    <li><a href="#step-1">Get a Tailscale key</a></li>
+    <li><a href="#step-2">Create the project</a></li>
+    <li><a href="#step-3">Find the pairing link</a></li>
+    <li><a href="#step-4">Pair your first device</a></li>
+    <li><a href="#step-5">Turn key expiry off</a></li>
+    <li><a href="#step-6">Pair the others</a></li>
+  </ol>
+</nav>
+<div>
 <p class="prose">You need a NAS with a Docker app that takes a compose file (UGREEN UGOS, Synology Container Manager, QNAP Container Station, Unraid…) or any machine with Docker, and a free <a href="https://tailscale.com">Tailscale</a> account with Tailscale on your phone and PC.</p>
 
 <ol class="steps">
-  <li class="step">
+  <li class="step" id="step-1">
     <h2>Get a Tailscale auth key</h2>
     <p>Open <a href="https://login.tailscale.com/admin/settings/keys">https://login.tailscale.com/admin/settings/keys</a>, press <strong>Generate auth key</strong>, and copy the key, which starts with <code>tskey-auth-</code>. A one-off key is enough: the server uses it once, on its first start.</p>
     <div class="drawing">{{drawing:key}}</div>
   </li>
-  <li class="step">
+  <li class="step" id="step-2">
     <h2>Create the project in your NAS's Docker app</h2>
     <p>In the Docker app: <strong>Project</strong>, then <strong>Create project</strong>. Name it <code>easy-einvoice</code>. For the storage path, choose an empty folder: your data is kept there. Paste the whole compose file below into <strong>Compose configuration</strong>, put your key over <code>tskey-auth-PUT-YOURS-HERE</code>, and press <strong>Deploy</strong>.</p>
     <div class="drawing">{{drawing:project}}</div>
@@ -21,12 +34,12 @@
     </div>
     <p class="note">Not a NAS? On any machine with Docker, save the file as <code>docker-compose.yaml</code> in a folder, put your key in it, and start it there with <code>docker compose up -d</code>.</p>
   </li>
-  <li class="step">
+  <li class="step" id="step-3">
     <h2>Find the pairing link in the server's log</h2>
     <p>Open the project's container and its <strong>Logs</strong>. On its first start, with no device paired yet, the server writes a line that starts with <code>/pair?code=</code>. That link works once, for a day.</p>
     <div class="drawing">{{drawing:logs}}</div>
   </li>
-  <li class="step">
+  <li class="step" id="step-4">
     <h2>Open it on your first device</h2>
     <p>On your phone or PC, with Tailscale on, open <code>http://einvoice-server.&lt;your tailnet&gt;.ts.net:4001</code> with the pairing link added at the end. Your tailnet's name is in Tailscale's admin console, under DNS. Give the device a name you will recognise, and pair it.</p>
     <div class="drawing">{{drawing:pair}}</div>
@@ -35,12 +48,12 @@
       <div class="prose"><p>Then set up your details once, with a passphrase that seals them. Only you know it: the server cannot read your details until you unlock it.</p></div>
     </div>
   </li>
-  <li class="step">
+  <li class="step" id="step-5">
     <h2>Turn key expiry off for the server</h2>
     <p>In Tailscale's admin console, <strong>Machines</strong>: open the menu of <code>einvoice-server</code> and choose <strong>Disable key expiry</strong>. Otherwise the server asks to log in again in six months, and drops off your tailnet until it does.</p>
     <div class="drawing">{{drawing:expiry}}</div>
   </li>
-  <li class="step">
+  <li class="step" id="step-6">
     <h2>Pair your other devices</h2>
     <p>From the device you paired first: <strong>Settings</strong>, <strong>Devices</strong>. Point the next phone's camera at the code it shows and tap the link. On a phone, add the app to the home screen.</p>
     <div class="drawing">{{drawing:devices}}</div>
@@ -59,3 +72,5 @@
     });
   }
 </script>
+</div>
+</div>

@@ -1,57 +1,153 @@
 <!-- {"title": "Easy E-Invoice: ask any Malaysian merchant for your e-invoice", "description": "Scan the QR on your receipt and Easy E-Invoice fills the merchant's own e-invoice form for you. Self-hosted with Docker on your NAS, over Tailscale.", "keywords": ["e-invoice app", "LHDN e-invoice", "request e-invoice", "UGREEN", "Synology"]} -->
 <section class="hero">
-  <div>
-    <h1>Ask any Malaysian merchant for your <span class="nowrap">e-invoice</span>, in one scan.</h1>
-    <p class="lead">Every merchant has its own e-invoice form. Scan the QR on your receipt: Easy E-Invoice opens the merchant's own page and fills it from your details. You check it, and press their Submit.</p>
-    <div class="actions">
-      <a class="button primary" href="{{base}}install/">Install on your NAS</a>
-      <a class="button quiet" href="#how">How it works</a>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">For buyers in Malaysia</p>
+      <h1>Scan the receipt. Your <span class="nowrap">e-invoice</span> form is filled for you.</h1>
+      <p class="lead">Every merchant has its own e-invoice form. <span class="nowrap">Easy E-Invoice</span> opens it and fills in your details. You check them, and press their Submit.</p>
+      <div class="actions">
+        <a class="button primary" href="{{base}}install/">Install on your NAS</a>
+        <a class="button quiet" href="#how">How it works</a>
+      </div>
+      <ul class="facts">
+        <li>Free</li>
+        <li>Runs with Docker on your own NAS</li>
+        <li>Reached only over your Tailscale</li>
+      </ul>
     </div>
-    <p class="note">Free, self-hosted, for LHDN's e-invoicing (MyInvois, e-invois). It comes as a Docker image and runs on your own server.</p>
-  </div>
-  <div class="shots">
-    <div class="pc"><img src="{{base}}pictures/pc-requests.png" alt="The PC app: requests waiting on you, each with its amount and the day to ask by" width="1360" height="925"></div>
-    <div class="phone"><img src="{{base}}pictures/phone-scan-choice.png" alt="The phone app after a scan: the receipt was read, fill it here or leave it for the PC" width="1082" height="2202"></div>
+    <div class="scene">
+      <div class="receipt" role="img" aria-label="A made-up receipt from a practice merchant, total RM 5.00, with its e-invoice QR at the bottom">
+        <p class="shop">PRACTICE MERCHANT</p>
+        <p class="addr">1, Jalan Contoh</p>
+        <p class="row"><span>Kopi O x2</span><span>3.00</span></p>
+        <p class="row"><span>Roti bakar</span><span>2.00</span></p>
+        <hr>
+        <p class="row total"><span>TOTAL RM</span><span>5.00</span></p>
+        <p class="row"><span>PR-98153</span><span>3 Dec</span></p>
+        {{drawing:receipt-qr}}
+        <p class="scan">Scan for e-invoice</p>
+      </div>
+      <div class="phone"><img src="{{base}}pictures/phone-scan-choice.png" alt="The phone app after a scan: the receipt was read, fill it here or leave it for the PC" width="1082" height="2202"></div>
+    </div>
   </div>
 </section>
 
-<h2>Who it is for</h2>
-<ul class="cards">
-  <li class="card"><h3>Buyers who claim what they buy</h3><p>A company, a sole proprietor, anyone in Malaysia who needs an e-invoice for each purchase.</p></li>
-  <li class="card"><h3>Tired of typing it again</h3><p>The same name, tax number, ID, address and email, into a different form at every merchant.</p></li>
-  <li class="card"><h3>Who keeps their own data</h3><p>It runs on your NAS or another box that is always on, reached only over your own Tailscale.</p></li>
-</ul>
-
-<h2 id="how">How it works</h2>
-<div class="drawing wide">{{drawing:how-it-works}}</div>
-<ol class="prose">
-  <li><strong>Scan the receipt's QR</strong> with the phone app, or paste its photo or link on the PC.</li>
-  <li><strong>Your server opens the merchant's own e-invoice page</strong> and fills it from your details, kept once and sealed with your passphrase.</li>
-  <li><strong>You check what went in</strong>, listed beside the page, and press the merchant's own Submit. The app never presses it for you.</li>
-  <li><strong>The e-invoice comes to your email</strong> from the merchant. Where the merchant allows it, the app checks back later whether it was issued.</li>
-</ol>
-
-<div class="split">
-  <div class="phone"><img src="{{base}}pictures/phone-request-filled.png" alt="The phone app: what went in for a made-up practice merchant, and the button that goes to their Submit" width="1082" height="4237"></div>
-  <div class="prose">
-    <h2>What went in, before you send it</h2>
-    <p>Each field the app filled is listed with the detail that went in. A question only you can answer, such as the purpose of purchase, is left for you and shown first.</p>
-    <p>A merchant the app does not know yet, you teach once: tap a field on their page, then the detail that goes there. Next time it fills itself. A page with a human check is filled in your own browser, with the Fill bookmark.</p>
+<section class="chore">
+  <div class="wrap">
+    <p class="statement">The same company name, TIN, SST number, address and email, typed into a different form at every merchant, for every receipt. <span>Easy E-Invoice types them for you. The Submit stays yours.</span></p>
   </div>
-</div>
+</section>
 
-<figure class="pc">
-  <img src="{{base}}pictures/pc-request-filled.png" alt="The PC app: a made-up practice merchant's form filled, each field labelled with the detail that went in, and the list of what went in beside it" width="1360" height="1477">
-</figure>
-<p class="note">Every picture here is the app filling a made-up practice merchant, with made-up details.</p>
+<section class="section" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="how">
+      <li><h3>Scan the receipt's QR</h3><p>With the phone app at the counter, or drop its photo or link on the PC later.</p></li>
+      <li><h3>Your server fills their form</h3><p>It opens the merchant's own e-invoice page and fills it from your details, kept once and sealed with your passphrase.</p></li>
+      <li><h3>You check, and press Submit</h3><p>Every value is listed with the detail it came from. The app never presses Submit for you.</p></li>
+      <li><h3>The e-invoice comes by email</h3><p>From the merchant, as always. Where the merchant allows it, the app checks back whether it was issued.</p></li>
+    </ol>
+  </div>
+</section>
 
-<h2>What you need</h2>
-<ul class="cards">
-  <li class="card"><h3>A NAS or a box that is always on</h3><p>With a Docker app (UGREEN, Synology, QNAP, Unraid…) or Docker itself. amd64 and arm64.</p></li>
-  <li class="card"><h3>A free Tailscale account</h3><p>Your phone and PC reach the server over your own Tailscale network, from anywhere. Never the internet.</p></li>
-  <li class="card"><h3>Ten minutes</h3><p>Paste one file into the Docker app. Nothing to build and nothing to type on the NAS. <a href="{{base}}install/">The steps, drawn.</a></p></li>
-</ul>
+<section class="section">
+  <div class="wrap show">
+    <div class="phone"><img src="{{base}}pictures/phone-request-filled.png" alt="The phone app: what went in for a made-up practice merchant, and the button that goes to their Submit" width="1082" height="4237" loading="lazy"></div>
+    <div class="text">
+      <h2>See every value before it goes</h2>
+      <p>Each field the app filled is listed with the detail that went in. A question only you can answer, like the purpose of purchase, is left for you and shown first.</p>
+      <ul class="ticks">
+        <li>One tap takes you to the merchant's own Submit.</li>
+        <li>Fill again if their page changed while you looked.</li>
+        <li>A merchant it does not know yet, you teach once.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-<h2>Private by design</h2>
-<p class="prose">Your details and requests stay in one folder on your own server. Only your paired devices open the app, and only over your Tailscale. Nothing is sent to a merchant without your word, and nothing ever goes to the author. <a href="{{base}}privacy/">Privacy and safety</a>.</p>
-<p class="prose">The app comes only as a Docker image; its source code is not published. It is licensed under Apache-2.0. The newest version is {{version}}: see <a href="{{base}}versions/">what changed</a>.</p>
+<section class="section">
+  <div class="wrap show wide">
+    <div class="text">
+      <h2>On the PC, their page gets the room</h2>
+      <p>The merchant's form, each field labelled with the detail that went in, and the list of what went in beside it. Everything still waiting on you is in one list.</p>
+    </div>
+    <figure class="browser">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <img src="{{base}}pictures/pc-request-filled.png" alt="The PC app: a made-up practice merchant's form filled, each field labelled with the detail that went in, and the list of what went in beside it" width="1360" height="1477" loading="lazy">
+    </figure>
+    <p class="note">Every picture here is the app filling a made-up practice merchant, with made-up details.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap need">
+    <div>
+      <h2>What you need</h2>
+      <p class="kicker">Nothing to build and nothing to type on the NAS. You paste one file into its Docker app.</p>
+    </div>
+    <div>
+      <ul class="ticks">
+        <li><strong>A NAS or any box that is always on</strong>, with a Docker app (UGREEN, Synology, QNAP, Unraid…) or Docker itself. amd64 or arm64.</li>
+        <li><strong>A free Tailscale account</strong>, with Tailscale on your phone and PC. They reach the server over your own network, from anywhere.</li>
+        <li><strong>About ten minutes.</strong> Every step is drawn.</li>
+      </ul>
+      <div class="actions"><a class="button primary" href="{{base}}install/">See the install steps</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="private">
+  <div class="wrap">
+    <h2>Your details stay on your server</h2>
+    <p class="kicker">There is no account with the author and no cloud service of the project's.</p>
+    <dl>
+      <div><dt>Sealed</dt><dd>Your name, TIN, ID and address are kept once, sealed with a passphrase only you know.</dd></div>
+      <div><dt>Yours to send</dt><dd>Nothing goes to a merchant until you press their Submit.</dd></div>
+      <div><dt>Only your devices</dt><dd>Only devices you paired open it, and only over your Tailscale. Never the internet.</dd></div>
+      <div><dt>Nothing phones home</dt><dd>No analytics, no telemetry, nothing sent to the author. Requests are deleted after 30 days.</dd></div>
+    </dl>
+    <p><a href="{{base}}privacy/">Read privacy and safety</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <details>
+      <summary>Is it free?</summary>
+      <p>Yes. It is free to use, under the Apache License 2.0. Tailscale's free plan is enough for it.</p>
+    </details>
+    <details>
+      <summary>Does it press Submit for me?</summary>
+      <p>No. The app only fills the merchant's form. You check what went in and press their Submit yourself, so nothing is sent without your word.</p>
+    </details>
+    <details>
+      <summary>Which merchants does it work with?</summary>
+      <p>Any merchant whose e-invoice request is a web page. It knows some already. A new one you teach once, on its page: tap a field, then the detail that goes there. Next time it fills itself. A page with a human check is filled in your own browser, with the Fill bookmark.</p>
+    </details>
+    <details>
+      <summary>Can I use it without a NAS?</summary>
+      <p>Yes: any computer that stays on and runs Docker will do. Your phone and PC reach it over Tailscale the same way.</p>
+    </details>
+    <details>
+      <summary>Does it send anything to LHDN or MyInvois?</summary>
+      <p>No. It works only with the merchant's own page, and only when you open a request. The merchant issues your e-invoice through MyInvois as usual. This project is not affiliated with LHDN, MyInvois or any merchant.</p>
+    </details>
+    <details>
+      <summary>Is the source code available?</summary>
+      <p>No. The app comes only as a Docker image, licensed under Apache-2.0. Its source code is not published.</p>
+    </details>
+    <details>
+      <summary>What if I forget my passphrase?</summary>
+      <p>Nobody can recover it, not even the author. What was sealed is deleted and you enter your details again.</p>
+    </details>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Let your NAS do the typing.</h2>
+    <p>The newest version is {{version}}. See <a href="{{base}}versions/">what changed</a>.</p>
+    <div class="actions"><a class="button primary" href="{{base}}install/">Install on your NAS</a></div>
+  </div>
+</section>

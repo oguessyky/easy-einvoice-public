@@ -1,5 +1,5 @@
 /**
- * The landing page of Easy E-Invoice (D45): plain files for GitHub Pages, built by Node alone, no
+ * The landing page of Easy E-Invoice (D45, redesigned in D47): plain files for GitHub Pages, built by Node alone, no
  * packages. Each page is a fragment in pages/, wrapped here in the page around it; drawings/ are
  * put into the pages as they are, pictures/ are copied. The compose file and the versions are read
  * from the repository the site is in: the public one (docker-compose.yaml, releases.json with the
@@ -77,6 +77,7 @@ const structured = () => JSON.stringify({
 function page({ slug, title, description, keywords = [], body, base, current, extraHead = "" }) {
   const url = SITE + slug;
   const menu = PAGES.slice(1).map((p) => `<a href="${base}${p.slug}"${p.slug === current ? ' aria-current="page"' : ""}>${p.menu}</a>`).join("");
+  const icon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -106,9 +107,11 @@ ${extraHead}</head>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="${base}"><img src="${base}favicon.svg" alt="Easy E-Invoice's icon" width="32" height="32"><span>${NAME}</span></a>
-<nav aria-label="Pages">${menu}</nav>
+<nav class="pages" aria-label="Pages">${menu}</nav>
+<a class="button primary small" href="${base}install/">Install</a>
+<details class="menu"><summary>${icon}Menu</summary><nav aria-label="Pages, on a phone"><a href="${base}">Home</a>${menu}</nav></details>
 </div></header>
-<main id="main" class="wrap">
+<main id="main"${slug === "" ? "" : ' class="inner"'}>
 ${body}
 </main>
 <footer class="foot"><div class="wrap">
