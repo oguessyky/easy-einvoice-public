@@ -24,7 +24,7 @@
         <hr>
         <p class="row total"><span>TOTAL RM</span><span>5.00</span></p>
         <p class="row"><span>PR-98153</span><span>3 Dec</span></p>
-        {{drawing:receipt-qr}}
+        <div class="aim">{{drawing:receipt-qr}}</div>
         <p class="scan">Scan for e-invoice</p>
       </div>
       <div class="phone"><img src="{{base}}pictures/phone-scan-choice.png" alt="The phone app after a scan: the receipt was read, fill it here or leave it for the PC" width="1082" height="2202"></div>
@@ -42,17 +42,33 @@
   <div class="wrap">
     <h2>How it works</h2>
     <ol class="how">
-      <li><h3>Scan the receipt's QR</h3><p>With the phone app at the counter, or drop its photo or link on the PC later.</p></li>
-      <li><h3>Your server fills their form</h3><p>It opens the merchant's own e-invoice page and fills it from your details, kept once and sealed with your passphrase.</p></li>
-      <li><h3>You check, and press Submit</h3><p>Every value is listed with the detail it came from. The app never presses Submit for you.</p></li>
-      <li><h3>The e-invoice comes by email</h3><p>From the merchant, as always. Where the merchant allows it, the app checks back whether it was issued.</p></li>
+      <li><p class="who mine">Your turn</p><h3>Scan the receipt's QR</h3><p>Point the phone app at it at the counter, or drop its photo or link on the PC later.</p></li>
+      <li><p class="who">Your server</p><h3>Your server fills their form</h3><p>It opens the merchant's own e-invoice page and fills it from your details, kept once and sealed with your passphrase.</p></li>
+      <li><p class="who mine">Your turn</p><h3>You check, and press Submit</h3><p>Every value is listed with the detail it came from. The app never presses Submit for you.</p></li>
+      <li><p class="who">The merchant</p><h3>The e-invoice comes by email</h3><p>From the merchant, as always. Where the merchant allows it, the app checks back whether it was issued.</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="section" id="live-scan">
+  <div class="wrap show turned">
+    <div class="phone"><img src="{{base}}pictures/phone-scan-live-read.png" alt="The phone app's camera with a made-up receipt's QR in its frame, and the receipt read: fill it here or leave it for the PC" width="1082" height="2202" loading="lazy"></div>
+    <div class="text">
+      <h2>Point the phone, and the QR is read</h2>
+      <p>With live scan the camera opens in the app. Hold it over the receipt and the QR is read by itself: nothing to press, no photo to take.</p>
+      <ul class="ticks">
+        <li>It looks many times a second, so one blurred look does not matter.</li>
+        <li>Only the one picture the QR was read from is kept, with its request, on your server.</li>
+        <li>The next receipt? Leave this one for your PC, and go on scanning.</li>
+      </ul>
+      <p class="note">Live scan works once your server has its secure address (https), which Tailscale gives it for free. Until then, Scan takes a photo. <a href="{{base}}install/#live-scan">How to turn it on</a></p>
+    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap show">
-    <div class="phone"><img src="{{base}}pictures/phone-request-filled.png" alt="The phone app: what went in for a made-up practice merchant, and the button that goes to their Submit" width="1082" height="4237" loading="lazy"></div>
+    <div class="phone"><img src="{{base}}pictures/phone-request-filled.png" alt="The phone app: what went in for a made-up practice merchant, and the button that goes to their Submit" width="1082" height="3793" loading="lazy"></div>
     <div class="text">
       <h2>See every value before it goes</h2>
       <p>Each field the app filled is listed with the detail that went in. A question only you can answer, like the purpose of purchase, is left for you and shown first.</p>
@@ -73,7 +89,7 @@
     </div>
     <figure class="browser">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-      <img src="{{base}}pictures/pc-request-filled.png" alt="The PC app: a made-up practice merchant's form filled, each field labelled with the detail that went in, and the list of what went in beside it" width="1360" height="1477" loading="lazy">
+      <img src="{{base}}pictures/pc-request-filled.png" alt="The PC app: a made-up practice merchant's form filled, each field labelled with the detail that went in, and the list of what went in beside it" width="1360" height="1293" loading="lazy">
     </figure>
     <p class="note">Every picture here is the app filling a made-up practice merchant, with made-up details.</p>
   </div>
@@ -91,7 +107,7 @@
         <li><strong>A free Tailscale account</strong>, with Tailscale on your phone and PC. They reach the server over your own network, from anywhere.</li>
         <li><strong>About ten minutes.</strong> Every step is drawn.</li>
       </ul>
-      <div class="actions"><a class="button primary" href="{{base}}install/">See the install steps</a></div>
+      <div class="actions"><a class="button solid" href="{{base}}install/">See the install steps</a></div>
     </div>
   </div>
 </section>

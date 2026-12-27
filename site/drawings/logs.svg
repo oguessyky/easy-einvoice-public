@@ -2,8 +2,8 @@
   <rect class="d-frame" x="10" y="10" width="700" height="280" rx="12"/>
   <text class="d-ink" x="34" y="46" font-size="17" font-weight="700">easy-einvoice-app-1</text>
   <text class="d-muted" x="250" y="46" font-size="14">Details</text>
-  <text class="d-accent" x="320" y="46" font-size="14" font-weight="700">Logs</text>
-  <rect class="d-accent" x="318" y="54" width="36" height="3"/>
+  <text class="d-ink" x="320" y="46" font-size="14" font-weight="700">Logs</text>
+  <rect class="d-ink" x="318" y="54" width="36" height="3"/>
   <text class="d-muted" x="374" y="46" font-size="14">Settings</text>
   <rect class="d-code" x="30" y="70" width="660" height="204" rx="8"/>
   <text class="d-muted mono" x="46" y="96" font-size="13">Easy E-Invoice is running on port 4001.</text>
@@ -12,7 +12,7 @@
   <text class="d-muted mono" x="46" y="160" font-size="13">  On your phone or PC, with Tailscale on, open:</text>
   <rect class="d-mark" x="40" y="170" width="520" height="26" rx="5"/>
   <text class="d-mark-ink mono" x="46" y="188" font-size="14" font-weight="700">    http://einvoice-server:4001/pair?code=Ab12Cd34…</text>
-  <rect class="d-ring" x="34" y="164" width="532" height="38" rx="8"/>
+  <rect class="d-ring" x="36" y="167" width="528" height="32" rx="8"/>
   <text class="d-muted mono" x="46" y="222" font-size="13">  It works once, for a day. Then pair your other</text>
   <text class="d-muted mono" x="46" y="240" font-size="13">  devices from that one (Settings, Devices).</text>
   <text class="d-muted mono" x="46" y="260" font-size="13">================================================</text>

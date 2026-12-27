@@ -3,8 +3,8 @@
   <rect class="d-code" x="10" y="10" width="150" height="360" rx="12"/>
   <text class="d-ink" x="30" y="46" font-size="16" font-weight="700">Docker</text>
   <text class="d-muted" x="30" y="84" font-size="14">Overview</text>
-  <rect class="d-soft" x="20" y="96" width="130" height="30" rx="6"/>
-  <text class="d-accent" x="30" y="116" font-size="14" font-weight="700">Project</text>
+  <rect class="d-surface" x="20" y="96" width="130" height="30" rx="6"/>
+  <text class="d-ink" x="30" y="116" font-size="14" font-weight="700">Project</text>
   <text class="d-muted" x="30" y="150" font-size="14">Container</text>
   <text class="d-muted" x="30" y="180" font-size="14">Image</text>
   <text class="d-ink" x="186" y="46" font-size="18" font-weight="700">Create project</text>
@@ -28,5 +28,4 @@
   <text class="d-mark-ink" x="300" y="341" font-size="13" font-weight="600">Your key, over the placeholder</text>
   <rect class="d-accent" x="590" y="318" width="90" height="36" rx="8"/>
   <text class="d-on-accent" x="635" y="341" text-anchor="middle" font-size="15" font-weight="700">Deploy</text>
-  <rect class="d-ring" x="582" y="310" width="106" height="52" rx="12"/>
 </svg>

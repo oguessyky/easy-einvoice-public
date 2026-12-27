@@ -10,7 +10,7 @@
     <ul>
       <li>The device you open it from must have Tailscale on, and be on the same tailnet as the server.</li>
       <li>In Tailscale's admin console, <code>einvoice-server</code> must show as connected. If it is not there, the Logs say why: a key left as <code>tskey-auth-PUT-YOURS-HERE</code>, or one already used, will not do. Generate a new key, put it in the compose file, and deploy again.</li>
-      <li>The address is <code>http://einvoice-server:4001</code>: <code>http://</code>, not https, and <code>:4001</code> at the end. If the short name does not open, MagicDNS is off in your tailnet: use <code>http://einvoice-server.&lt;your tailnet&gt;.ts.net:4001</code>.</li>
+      <li>The address is <code>http://einvoice-server:4001</code>: with <code>http://</code> at the start and <code>:4001</code> at the end. (With live scan on, <code>https://einvoice-server.&lt;your tailnet&gt;.ts.net</code> opens it too, with nothing at the end.) If the short name does not open, MagicDNS is off in your tailnet: use <code>http://einvoice-server.&lt;your tailnet&gt;.ts.net:4001</code>.</li>
     </ul>
   </section>
   <section class="problem">
@@ -30,8 +30,16 @@
     <p>Open the Logs: the last lines say why. An update never touches the <code>data</code> folder. To go back while it is looked into, write the version you had on the image line (see <a href="{{base}}update/">Staying on one version</a>) and deploy.</p>
   </section>
   <section class="problem">
+    <h2>Live scan does not come up</h2>
+    <ul>
+      <li>Scan takes a photo: the phone is still at the first address. Turn live scan on as the <a href="{{base}}install/#live-scan">install page</a> shows, and open the app at its secure address, starting with <code>https://</code>.</li>
+      <li>"The camera is not allowed yet": tap the icon beside the address at the top of the browser, allow the camera, then press Try again.</li>
+      <li>The secure address does not open the first time: the server is still getting its certificate. Try again in a minute.</li>
+    </ul>
+  </section>
+  <section class="problem">
     <h2>The phone does not read the receipt's QR</h2>
-    <p>Take the photo again, closer and in good light, or choose a photo you already took. A QR picture copied in another app can be pasted straight in, on the phone and on the PC. A receipt's link can be pasted too.</p>
+    <p>Live scan reads far better than one photo: see <a href="{{base}}install/#live-scan">how to turn it on</a>. Hold the phone still and a little farther away, and turn on its light in a dark shop. With a photo, take it again, closer and in good light, or choose a photo you already took. A QR picture copied in another app can be pasted straight in, on the phone and on the PC. A receipt's link can be pasted too.</p>
   </section>
   <section class="problem">
     <h2>The merchant's page has a human check</h2>

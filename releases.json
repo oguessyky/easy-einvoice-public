@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.2.0",
+      "date": "2026-12-27",
+      "server": [
+        "Live scan: point the phone at the receipt and the QR is read by itself, with no photo to take.",
+        "An https address for the server, inside your own tailnet only, which live scan needs. It turns itself on once HTTPS Certificates are on in Tailscale; the http address goes on working. Each phone is paired once more at the new address.",
+        "A new look and layout for the phone and the PC: what needs you comes first, and orange always means your turn.",
+        "Tailscale's own lines show in the log as they come, its errors with them."
+      ]
+    },
+    {
       "version": "0.1.1",
       "date": "2026-12-09",
       "server": [

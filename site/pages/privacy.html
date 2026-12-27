@@ -8,7 +8,7 @@
 <h2>What stays on your own server</h2>
 <ul class="prose">
   <li><strong>Your details</strong> (name or company name, tax number, ID, address, email, phone): kept once, in the data folder, sealed with your passphrase. The server cannot read them until you unlock it, and <strong>Lock</strong> seals them again.</li>
-  <li><strong>Your requests</strong>: the merchant, the receipt's link, its amount and date, its photo if you took one, and what went in. Each request is deleted 30 days after it was made.</li>
+  <li><strong>Your requests</strong>: the merchant, the receipt's link, its amount and date, its photo, or the one picture live scan read it from, and what went in. Each request is deleted 30 days after it was made.</li>
   <li><strong>Your devices</strong>, by the names you gave them, and <strong>what you taught it</strong> about merchants it did not know.</li>
 </ul>
 
@@ -16,6 +16,7 @@
 <ul class="prose">
   <li><strong>The merchant's page</strong>, when you open a request: your server opens that merchant's own e-invoice page and fills it. Nothing is sent to the merchant without your word: you press their Submit, and the app never does.</li>
   <li><strong>Tailscale</strong>, which connects your devices to the server. Its coordination service knows your devices and their names; what passes between them is encrypted end to end.</li>
+  <li><strong>The server's name</strong>, only if you turn on HTTPS for <a href="{{base}}install/#live-scan">live scan</a>: it then goes into the public list of certificates, as every secure site's name does. Nobody outside your tailnet can open the server by it.</li>
   <li><strong>Nothing else.</strong> The app has no analytics, no telemetry and no update check, and never sends anything to the author.</li>
 </ul>
 

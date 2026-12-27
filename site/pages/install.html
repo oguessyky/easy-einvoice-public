@@ -28,10 +28,10 @@
     <h2>Create the project in your NAS's Docker app</h2>
     <p>In the Docker app: <strong>Project</strong>, then <strong>Create project</strong>. Name it <code>easy-einvoice</code>. For the storage path, choose an empty folder: your data is kept there. Paste the whole compose file below into <strong>Compose configuration</strong>, put your key over <code>tskey-auth-PUT-YOURS-HERE</code>, and press <strong>Deploy</strong>.</p>
     <div class="drawing">{{drawing:project}}</div>
-    <div class="compose">
-      <div class="bar"><button type="button" data-copy="compose">Copy the compose file</button> <a href="{{base}}docker-compose.yaml" download>Download docker-compose.yaml</a></div>
+    <figure class="code">
+      <figcaption class="code-head"><span class="file">docker-compose.yaml</span><span class="tools"><a href="{{base}}docker-compose.yaml" download>Download</a><button type="button" data-copy="compose">Copy</button></span></figcaption>
       <pre id="compose"><code>{{compose}}</code></pre>
-    </div>
+    </figure>
     <p class="note">Not a NAS? On any machine with Docker, save the file as <code>docker-compose.yaml</code> in a folder, put your key in it, and start it there with <code>docker compose up -d</code>.</p>
   </li>
   <li class="step" id="step-3">
@@ -61,6 +61,17 @@
   </li>
 </ol>
 
+<section class="prose" id="live-scan">
+  <h2>Optional: scan without taking a photo</h2>
+  <p>With live scan you point the phone at the receipt and the QR is read by itself. Browsers let an app do that only at a secure address (https), and Tailscale gives your server one for free:</p>
+  <ol>
+    <li>Open <a href="https://login.tailscale.com/admin/dns">Tailscale's DNS page</a>. Under <strong>HTTPS Certificates</strong>, press <strong>Enable HTTPS</strong>. <strong>MagicDNS</strong>, on the same page, must be on too.</li>
+    <li>Wait a few minutes. In the app, <strong>Settings</strong>, <strong>Devices</strong> then says <strong>Live scan is on</strong>.</li>
+    <li>On the phone, open the app and press <strong>Turn it on</strong> under <strong>Scan without taking a photo</strong>. Give the phone a name once more, then add the app to the home screen again: the new address is a new app to your phone.</li>
+  </ol>
+  <p>The server's name, such as <code>einvoice-server.your-tailnet.ts.net</code>, then goes into the public list of certificates, as every secure site's name does. Only the name: nobody outside your tailnet can open it. The first address goes on working.</p>
+</section>
+
 <div class="callout"><p>The server is only on your own Tailscale network: the app listens inside its container only, no port is published, and it is never put on the internet. Your key may be removed from the compose file after the first start.</p></div>
 <p class="prose">Next: <a href="{{base}}update/">updating and backing up</a>. Stuck? <a href="{{base}}troubleshooting/">Troubleshooting</a>.</p>
 <script>
@@ -69,7 +80,7 @@
       const text = document.getElementById(button.dataset.copy).innerText;
       try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; }
       catch { button.textContent = "Select it and copy"; }
-      setTimeout(() => { button.textContent = "Copy the compose file"; }, 2500);
+      setTimeout(() => { button.textContent = "Copy"; }, 2500);
     });
   }
 </script>

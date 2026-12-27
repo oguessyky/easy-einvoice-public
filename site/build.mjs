@@ -1,5 +1,5 @@
 /**
- * The landing page of Easy E-Invoice (D45, redesigned in D47): plain files for GitHub Pages, built by Node alone, no
+ * The landing page of Easy E-Invoice (D45, redesigned in D47, in the apps' look since D53): plain files for GitHub Pages, built by Node alone, no
  * packages. Each page is a fragment in pages/, wrapped here in the page around it; drawings/ are
  * put into the pages as they are, pictures/ are copied. The compose file and the versions are read
  * from the repository the site is in: the public one (docker-compose.yaml, releases.json with the
@@ -78,6 +78,7 @@ function page({ slug, title, description, keywords = [], body, base, current, ex
   const url = SITE + slug;
   const menu = PAGES.slice(1).map((p) => `<a href="${base}${p.slug}"${p.slug === current ? ' aria-current="page"' : ""}>${p.menu}</a>`).join("");
   const icon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const mark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -99,16 +100,16 @@ function page({ slug, title, description, keywords = [], body, base, current, ex
 <meta name="twitter:title" content="${escape(title)}">
 <meta name="twitter:description" content="${escape(description)}">
 <meta name="twitter:image" content="${SITE}${SHARE_PICTURE}">
-<meta name="theme-color" content="#0f6e56">
+<meta name="theme-color" content="#141a23">
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${base}style.css">
 ${extraHead}</head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="${base}"><img src="${base}favicon.svg" alt="Easy E-Invoice's icon" width="32" height="32"><span>${NAME}</span></a>
+<a class="brand" href="${base}"><span class="mark">${mark}</span><span>${NAME}</span></a>
 <nav class="pages" aria-label="Pages">${menu}</nav>
-<a class="button primary small" href="${base}install/">Install</a>
+<a class="button quiet small" href="${base}install/">Install</a>
 <details class="menu"><summary>${icon}Menu</summary><nav aria-label="Pages, on a phone"><a href="${base}">Home</a>${menu}</nav></details>
 </div></header>
 <main id="main"${slug === "" ? "" : ' class="inner"'}>
@@ -123,11 +124,30 @@ ${body}
 `;
 }
 
+/**
+ * D49: the compose file as a code block: each line its own span (numbered by the page), the notes,
+ * the keys and the values to fill in coloured, and the key to put in marked. Only marks are added
+ * around the text: what is copied is the file.
+ */
+function highlightYaml(yaml) {
+  return yaml.replace(/\n$/, "").split("\n").map((raw) => {
+    let line = escape(raw);
+    if (/^\s*#/.test(raw)) {
+      line = line.replace(/^(\s*)(#.*)$/, '$1<span class="t-c">$2</span>');
+    } else {
+      line = line.replace(/^(\s*)([A-Za-z_][\w.-]*):(?=\s|$)/, '$1<span class="t-k">$2</span>:');
+      line = line.replace(/\$\{[^}]*\}/g, (m) => `<span class="t-v">${m}</span>`);
+    }
+    line = line.replace(/tskey-auth-PUT-YOURS-HERE/g, "<mark>$&</mark>");
+    return `<span class="line">${line}</span>`;
+  }).join("\n") + "\n";
+}
+
 /** Placeholders in a fragment: the way back to the top, drawings, the compose file, the versions. */
 function fill(body, base) {
   return body
     .replace(/\{\{drawing:([\w-]+)\}\}/g, (_, name) => read(join(here, "drawings", `${name}.svg`)).trim())
-    .replace(/\{\{compose\}\}/g, () => escape(read(composePath)))
+    .replace(/\{\{compose\}\}/g, () => highlightYaml(read(composePath)))
     .replace(/\{\{versions\}\}/g, versions)
     .replace(/\{\{version\}\}/g, () => escape(releases[0]?.version ?? ""))
     .replace(/\{\{base\}\}/g, base);

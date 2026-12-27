@@ -6,7 +6,7 @@
   <rect class="d-soft" x="30" y="100" width="660" height="44" rx="8"/>
   <text class="d-ink" x="40" y="128" font-size="15" font-weight="700">einvoice-server</text>
   <text class="d-muted mono" x="300" y="128" font-size="13">100.x.y.z</text>
-  <circle class="d-accent" cx="486" cy="123" r="5"/><text class="d-ink" x="498" y="128" font-size="14">Connected</text>
+  <circle class="d-done" cx="486" cy="123" r="5"/><text class="d-ink" x="498" y="128" font-size="14">Connected</text>
   <text class="d-ink" x="652" y="128" font-size="20" font-weight="700">⋯</text>
   <rect class="d-frame" x="440" y="150" width="240" height="92" rx="10"/>
   <text class="d-ink" x="458" y="176" font-size="14">Edit machine name…</text>

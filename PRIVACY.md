@@ -25,6 +25,11 @@ out of any folder that syncs to a cloud you did not choose: it holds tax numbers
 - **Tailscale.** Your devices reach the server over your own Tailscale network. Tailscale's
   coordination service knows your devices and their names; the traffic between them is encrypted
   end to end. See Tailscale's own privacy policy.
+- **The camera, with live scan.** What the phone's camera sees is read on the phone. Only the one
+  picture the QR was read from goes to your own server, and is kept with its request.
+- **The server's name, if you turn on HTTPS.** Tailscale then gets a certificate for it, and the
+  server's name on your tailnet goes into the public list of certificates, as every secure site's
+  does. The server itself still cannot be opened from outside your tailnet.
 - **Nothing else.** The app has no analytics, no telemetry and no update check, and never sends
   anything to the author.
 
