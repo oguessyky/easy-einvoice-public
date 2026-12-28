@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.2.1",
+      "date": "2026-12-28",
+      "server": [
+        "The https address, and live scan with it, now comes on after an update from 0.1.1. In 0.2.0 it could stay off, when the NAS's Docker app kept the old version's settings.",
+        "When Tailscale stops in the server, it starts again cleanly.",
+        "The app says live scan is on only once the https address is really there."
+      ]
+    },
+    {
       "version": "0.2.0",
       "date": "2026-12-27",
       "server": [
