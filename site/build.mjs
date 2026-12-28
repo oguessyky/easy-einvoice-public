@@ -110,7 +110,7 @@ ${extraHead}</head>
 <a class="brand" href="${base}"><span class="mark">${mark}</span><span>${NAME}</span></a>
 <nav class="pages" aria-label="Pages">${menu}</nav>
 <a class="button quiet small" href="${base}install/">Install</a>
-<details class="menu"><summary>${icon}Menu</summary><nav aria-label="Pages, on a phone"><a href="${base}">Home</a>${menu}</nav></details>
+<details class="menu"><summary>${icon}<span>Menu</span></summary><nav aria-label="Pages, on a phone"><a href="${base}">Home</a>${menu}</nav></details>
 </div></header>
 <main id="main"${slug === "" ? "" : ' class="inner"'}>
 ${body}
@@ -143,10 +143,23 @@ function highlightYaml(yaml) {
   }).join("\n") + "\n";
 }
 
+/**
+ * D56: a drawing twice, the wide one and one drawn for a phone's width (<name>-phone.svg): the page
+ * shows the one its frame has room for. Both say the same to who listens to the page.
+ */
+function drawing(name) {
+  const wide = read(join(here, "drawings", `${name}.svg`)).trim();
+  const narrow = join(here, "drawings", `${name}-phone.svg`);
+  if (!existsSync(narrow)) return wide;
+  const label = /aria-label="[^"]*"/.exec(wide)[0];
+  const phone = read(narrow).trim();
+  return wide.replace("<svg ", '<svg class="wide" ') + "\n" + phone.replace("<svg ", `<svg class="narrow" role="img" ${label} `);
+}
+
 /** Placeholders in a fragment: the way back to the top, drawings, the compose file, the versions. */
 function fill(body, base) {
   return body
-    .replace(/\{\{drawing:([\w-]+)\}\}/g, (_, name) => read(join(here, "drawings", `${name}.svg`)).trim())
+    .replace(/\{\{drawing:([\w-]+)\}\}/g, (_, name) => drawing(name))
     .replace(/\{\{compose\}\}/g, () => highlightYaml(read(composePath)))
     .replace(/\{\{versions\}\}/g, versions)
     .replace(/\{\{version\}\}/g, () => escape(releases[0]?.version ?? ""))

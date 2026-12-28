@@ -1,0 +1,14 @@
+<svg viewBox="0 0 320 220">
+  <rect class="d-frame" x="2" y="2" width="316" height="216" rx="12"/>
+  <text class="d-ink" x="18" y="34" font-size="18" font-weight="700">Project</text>
+  <rect class="d-soft" x="10" y="48" width="300" height="84" rx="10"/>
+  <text class="d-ink" x="24" y="76" font-size="16" font-weight="700">easy-einvoice</text>
+  <text class="d-muted" x="24" y="96" font-size="13">1 container</text>
+  <circle class="d-done" cx="29" cy="114" r="5"/>
+  <text class="d-ink" x="41" y="119" font-size="14">Running</text>
+  <rect class="d-accent" x="190" y="72" width="106" height="36" rx="8"/>
+  <text class="d-on-accent" x="243" y="95" text-anchor="middle" font-size="15" font-weight="700">Update</text>
+  <text class="d-muted" x="18" y="160" font-size="13">Some Docker apps say "Pull" or "Rebuild"</text>
+  <text class="d-muted" x="18" y="179" font-size="13">for the same: they fetch the newest</text>
+  <text class="d-muted" x="18" y="198" font-size="13">image and start it again.</text>
+</svg>

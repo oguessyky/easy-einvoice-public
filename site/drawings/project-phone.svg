@@ -1,0 +1,29 @@
+<svg viewBox="0 0 320 494">
+  <rect class="d-frame" x="2" y="2" width="316" height="490" rx="12"/>
+  <path class="d-code" d="M2 50V14A12 12 0 0 1 14 2h292a12 12 0 0 1 12 12v36z"/>
+  <text class="d-ink" x="18" y="32" font-size="15" font-weight="700">Docker</text>
+  <rect class="d-surface" x="84" y="13" width="72" height="28" rx="6"/>
+  <text class="d-ink" x="94" y="32" font-size="14" font-weight="700">Project</text>
+  <text class="d-muted" x="170" y="32" font-size="14">Container</text>
+  <text class="d-muted" x="252" y="32" font-size="14">Image</text>
+  <text class="d-ink" x="18" y="82" font-size="18" font-weight="700">Create project</text>
+  <text class="d-muted" x="18" y="108" font-size="13">Name</text>
+  <rect class="d-frame" x="18" y="116" width="284" height="28" rx="6"/>
+  <text class="d-ink mono" x="28" y="135" font-size="13">easy-einvoice</text>
+  <text class="d-muted" x="18" y="168" font-size="13">Storage path: an empty folder</text>
+  <rect class="d-frame" x="18" y="176" width="284" height="28" rx="6"/>
+  <text class="d-ink mono" x="28" y="195" font-size="13">/docker/easy-einvoice</text>
+  <text class="d-muted" x="18" y="228" font-size="13">Compose configuration</text>
+  <rect class="d-code" x="18" y="236" width="284" height="166" rx="6"/>
+  <text class="d-muted mono" x="28" y="258" font-size="12">services:</text>
+  <text class="d-muted mono" x="38" y="277" font-size="12">app:</text>
+  <text class="d-muted mono" x="48" y="296" font-size="12">image: ghcr.io/oguessyky/…</text>
+  <text class="d-muted mono" x="48" y="315" font-size="12">environment:</text>
+  <rect class="d-mark" x="24" y="322" width="272" height="24" rx="4"/>
+  <text class="d-mark-ink mono" x="58" y="338" font-size="12">TS_AUTHKEY: … tskey-auth-k123…</text>
+  <text class="d-muted mono" x="58" y="363" font-size="12">TS_HOSTNAME: …</text>
+  <text class="d-muted mono" x="48" y="382" font-size="12">volumes: …</text>
+  <text class="d-mark-ink" x="18" y="426" font-size="13" font-weight="600">Your key, over the placeholder</text>
+  <rect class="d-accent" x="18" y="440" width="284" height="36" rx="8"/>
+  <text class="d-on-accent" x="160" y="463" text-anchor="middle" font-size="15" font-weight="700">Deploy</text>
+</svg>

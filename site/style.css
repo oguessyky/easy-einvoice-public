@@ -93,6 +93,8 @@ h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 750; margin: 48px 0 1
 h3 { font-size: 1.2rem; margin: 24px 0 8px; }
 p, li { text-wrap: pretty; }
 
+/* a long address or name breaks rather than run past the edge (D56) */
+main, .foot { overflow-wrap: break-word; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 16px; top: 8px; background: var(--surface); padding: 8px 12px; border-radius: 8px; z-index: 3; }
@@ -283,8 +285,14 @@ main:has(> .closing:last-child) { padding-bottom: 0; }
 .toc a::before { content: counter(toc); flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--quiet); color: var(--ink); font-size: 0.8rem; font-weight: 700; display: grid; place-items: center; }
 .toc a:hover { text-decoration: underline; }
 
-.drawing { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin: 16px 0; max-width: 760px; }
+/* D56: each drawing is there twice; the one its frame has room for is shown, whole */
+.drawing { container-type: inline-size; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin: 16px 0; max-width: 760px; }
 .drawing svg { display: block; width: 100%; height: auto; }
+.drawing .narrow { display: none; max-width: 400px; margin: 0 auto; }
+@container (max-width: 559px) {
+  .drawing .wide { display: none; }
+  .drawing .narrow { display: block; }
+}
 figure { margin: 24px 0; }
 figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
 .split { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; margin: 32px 0; }
@@ -300,21 +308,22 @@ figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
 /* D49: the compose file as a code block, ink in both light and dark; the one thing in it to
    change, the key, is in the signal's colour */
 .code { margin: 16px 0; border-radius: 14px; overflow: hidden; background: var(--code-ink); color: var(--code-text); box-shadow: var(--shadow); }
-.code-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 6px 8px 6px 18px; background: var(--code-head); border-bottom: 1px solid var(--band-line); color: var(--code-text); font-size: 0.95rem; }
-.code-head .file { font: 600 0.92rem/1.4 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.code-head .tools { display: flex; align-items: center; gap: 4px; flex: none; }
+.code-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 6px 8px 6px 18px; background: var(--code-head); border-bottom: 1px solid var(--band-line); color: var(--code-text); font-size: 0.95rem; }
+.code-head .file { font: 600 0.92rem/1.4 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; white-space: nowrap; }
+.code-head .tools { display: flex; align-items: center; gap: 4px; flex: none; margin-left: auto; }
 .code-head a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: var(--code-text); text-decoration: none; }
 .code-head a:hover { background: rgb(242 244 249 / 0.1); color: var(--band-text); }
 .code-head button { font: inherit; font-weight: 650; cursor: pointer; min-height: 44px; padding: 6px 18px; border-radius: 10px; border: 0; background: var(--band-text); color: var(--on-signal); }
 .code-head button:hover { background: #ced5e0; }
-.code pre { background: none; border: 0; border-radius: 0; margin: 0; padding: 16px 20px 18px 0; overflow-x: auto; color: var(--code-text); font-size: 0.86rem; line-height: 1.65; }
-.code code { counter-reset: line; }
+.code pre { background: none; border: 0; border-radius: 0; margin: 0; padding: 16px 20px 18px 0; color: var(--code-text); font-size: 0.86rem; line-height: 1.65; }
+/* a long line goes on under itself; the numbers hang in the margin beside (D56) */
+.code code { --gutter: 4.4em; counter-reset: line; display: block; padding-left: var(--gutter); white-space: pre-wrap; overflow-wrap: anywhere; }
 .code .line { counter-increment: line; }
-.code .line::before { content: counter(line); display: inline-block; width: 3.2em; padding-right: 1.2em; text-align: right; color: var(--code-num); user-select: none; -webkit-user-select: none; }
+.code .line::before { content: counter(line); display: inline-block; box-sizing: border-box; width: var(--gutter); margin-left: calc(-1 * var(--gutter)); padding-right: 1.2em; text-align: right; color: var(--code-num); user-select: none; -webkit-user-select: none; }
 .code .t-c { color: var(--code-note); }
 .code .t-k { color: var(--code-key); }
 .code .t-v { color: var(--code-value); }
-.code mark { background: var(--signal); color: var(--on-signal); border-radius: 4px; padding: 0 3px; font-weight: 700; }
+.code mark { background: var(--signal); color: var(--on-signal); border-radius: 4px; padding: 0 3px; font-weight: 700; white-space: nowrap; }
 
 .callout { background: var(--quiet); border-radius: 14px; padding: 16px 20px; margin: 20px 0; }
 .callout.warn { background: var(--your-turn-tint); }
@@ -380,15 +389,27 @@ figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
   .split { grid-template-columns: 1fr; justify-items: center; }
   .step { padding-left: 0; padding-top: 76px; }
   .step:first-child { padding-top: 52px; }
-  /* a drawing keeps its words readable: it scrolls sideways inside its frame, the page does not */
-  .drawing { overflow-x: auto; }
-  .drawing svg { min-width: 560px; }
 }
 @media (max-width: 560px) {
   .scene .receipt { display: none; }
   .scene { justify-content: center; }
   .how { grid-template-columns: 1fr; gap: 28px; }
   .actions .button { flex: 1 1 auto; }
+  .drawing { padding: 8px; }
+  .code-head { padding-left: 14px; gap: 0 8px; }
+  .code-head .file { font-size: 0.85rem; }
+  .code-head a { padding: 0 8px; }
+  .code pre { padding-right: 12px; }
+  .code code { --gutter: 3.2em; }
+  .code .line::before { padding-right: 0.8em; }
+}
+/* the narrowest phones: Menu is its three lines, its word still there to who listens (D56) */
+@media (max-width: 389px) {
+  .menu summary span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .top .button.small { padding: 6px 12px; }
+  .code-head .file { flex: 1 0 100%; padding-top: 8px; }
+  .code-head .tools { flex: 1; justify-content: space-between; }
+  .code-head a { margin-left: -8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

@@ -1,0 +1,17 @@
+<svg viewBox="0 0 320 238">
+  <rect class="d-frame" x="2" y="2" width="316" height="234" rx="12"/>
+  <text class="d-ink" x="18" y="34" font-size="18" font-weight="700">Machines</text>
+  <rect class="d-line" x="14" y="48" width="292" height="1"/>
+  <rect class="d-soft" x="10" y="60" width="300" height="62" rx="8"/>
+  <text class="d-ink" x="22" y="86" font-size="15" font-weight="700">einvoice-server</text>
+  <circle class="d-done" cx="27" cy="105" r="5"/>
+  <text class="d-ink" x="39" y="110" font-size="13">Connected</text>
+  <text class="d-muted mono" x="124" y="110" font-size="13">100.x.y.z</text>
+  <text class="d-ink" x="276" y="97" font-size="20" font-weight="700">⋯</text>
+  <rect class="d-frame" x="66" y="128" width="240" height="98" rx="10"/>
+  <text class="d-ink" x="84" y="153" font-size="14">Edit machine name…</text>
+  <rect class="d-mark" x="74" y="165" width="224" height="28" rx="6"/>
+  <text class="d-mark-ink" x="84" y="184" font-size="14" font-weight="700">Disable key expiry</text>
+  <rect class="d-ring" x="68" y="161" width="236" height="36" rx="8"/>
+  <text class="d-muted" x="84" y="216" font-size="14">Remove…</text>
+</svg>

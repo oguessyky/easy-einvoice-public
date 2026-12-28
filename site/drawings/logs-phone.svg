@@ -1,0 +1,22 @@
+<svg viewBox="0 0 320 334">
+  <rect class="d-frame" x="2" y="2" width="316" height="330" rx="12"/>
+  <text class="d-ink" x="18" y="32" font-size="16" font-weight="700">easy-einvoice-app-1</text>
+  <text class="d-muted" x="18" y="62" font-size="14">Details</text>
+  <text class="d-ink" x="84" y="62" font-size="14" font-weight="700">Logs</text>
+  <rect class="d-ink" x="82" y="69" width="36" height="3"/>
+  <text class="d-muted" x="136" y="62" font-size="14">Settings</text>
+  <rect class="d-code" x="10" y="82" width="300" height="240" rx="8"/>
+  <text class="d-muted mono" x="20" y="105" font-size="12">Easy E-Invoice is running on port</text>
+  <text class="d-muted mono" x="20" y="122" font-size="12">4001.</text>
+  <text class="d-muted mono" x="20" y="142" font-size="12">==============================</text>
+  <text class="d-ink mono" x="20" y="161" font-size="12" font-weight="700">PAIR YOUR FIRST DEVICE</text>
+  <text class="d-muted mono" x="20" y="180" font-size="12">On your phone or PC, with</text>
+  <text class="d-muted mono" x="20" y="197" font-size="12">Tailscale on, open:</text>
+  <rect class="d-mark" x="18" y="209" width="284" height="46" rx="5"/>
+  <text class="d-mark-ink mono" x="26" y="228" font-size="13" font-weight="700">http://einvoice-server:4001</text>
+  <text class="d-mark-ink mono" x="26" y="246" font-size="13" font-weight="700">/pair?code=Ab12Cd34…</text>
+  <rect class="d-ring" x="15" y="206" width="290" height="52" rx="8"/>
+  <text class="d-muted mono" x="20" y="278" font-size="12">It works once, for a day. Then</text>
+  <text class="d-muted mono" x="20" y="295" font-size="12">pair your other devices from</text>
+  <text class="d-muted mono" x="20" y="312" font-size="12">that one (Settings, Devices).</text>
+</svg>

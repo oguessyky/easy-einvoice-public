@@ -1,0 +1,20 @@
+<svg viewBox="0 0 320 364">
+  <rect class="d-frame" x="2" y="2" width="316" height="360" rx="12"/>
+  <path class="d-code" d="M2 42V14A12 12 0 0 1 14 2h292a12 12 0 0 1 12 12v28z"/>
+  <rect class="d-surface" x="10" y="11" width="300" height="22" rx="11"/>
+  <text class="d-muted mono" x="19" y="26" font-size="11.5">login.tailscale.com/admin/settings/keys</text>
+  <text class="d-ink" x="18" y="74" font-size="19" font-weight="700">Keys</text>
+  <text class="d-muted" x="18" y="96" font-size="13">Auth keys put a new device on your</text>
+  <text class="d-muted" x="18" y="114" font-size="13">tailnet without signing in on it.</text>
+  <rect class="d-accent" x="18" y="128" width="190" height="38" rx="8"/>
+  <text class="d-on-accent" x="113" y="152" text-anchor="middle" font-size="15" font-weight="700">Generate auth key…</text>
+  <path class="d-way" d="M113 174v24m-9-9 9 9 9-9"/>
+  <rect class="d-frame" x="14" y="206" width="292" height="144" rx="10"/>
+  <text class="d-ink" x="28" y="234" font-size="16" font-weight="700">Generated new key</text>
+  <text class="d-muted" x="28" y="256" font-size="13">Copy it now: it is shown only once.</text>
+  <rect class="d-code" x="28" y="270" width="176" height="34" rx="6"/>
+  <text class="d-ink mono" x="38" y="292" font-size="14">tskey-auth-k123…</text>
+  <rect class="d-accent" x="214" y="270" width="78" height="34" rx="6"/>
+  <text class="d-on-accent" x="253" y="292" text-anchor="middle" font-size="14" font-weight="700">Copy</text>
+  <text class="d-muted" x="28" y="332" font-size="12">A one-off key is enough: it is used once.</text>
+</svg>

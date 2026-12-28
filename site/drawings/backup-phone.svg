@@ -1,0 +1,15 @@
+<svg viewBox="0 0 320 280">
+  <rect class="d-frame" x="2" y="2" width="316" height="276" rx="12"/>
+  <text class="d-ink mono" x="18" y="32" font-size="15" font-weight="700">easy-einvoice/</text>
+  <text class="d-muted" x="18" y="52" font-size="13">the storage path</text>
+  <rect class="d-mark" x="18" y="66" width="286" height="74" rx="8"/>
+  <text class="d-mark-ink mono" x="30" y="89" font-size="15" font-weight="700">data/</text>
+  <text class="d-mark-ink" x="30" y="109" font-size="13">your details (sealed), requests,</text>
+  <text class="d-mark-ink" x="30" y="127" font-size="13">devices: back this up</text>
+  <rect class="d-soft" x="18" y="148" width="286" height="54" rx="8"/>
+  <text class="d-ink mono" x="30" y="171" font-size="15">tailscale-state/</text>
+  <text class="d-muted" x="30" y="191" font-size="13">this server's place on your tailnet</text>
+  <rect class="d-code" x="18" y="210" width="286" height="54" rx="8"/>
+  <text class="d-ink mono" x="30" y="233" font-size="15">seed-data/</text>
+  <text class="d-muted" x="30" y="253" font-size="13">optional: a copy of data/, for a new server</text>
+</svg>
